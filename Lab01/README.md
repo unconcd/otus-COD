@@ -2,7 +2,7 @@
 # Проектирование адресного пространства
 Цель:
 собрать схему CLOS и распределить адресное пространство.  
-![DZ1](img/dz1_topology.png)
+![DZ1](images/dz1_topology.jpg)
 
 ## План ip адресации общий 
 **Lo**
@@ -30,7 +30,7 @@
 
 ## План ip адресации для лабораторной (ДЗ по теме №3)
 
-![MY_topol](img/my_topology.png)
+![MY_topol](images/my_topology.jpg)
 
 **Lo ip Spine/Leaf**
 | Назначение       | Подсеть       |
