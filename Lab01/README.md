@@ -56,7 +56,7 @@
 | Spine 2 - Leaf 2  | 10.1.2.2/31  | Eth2        | 10.1.2.3/31 | Eth2       |
 | Spine 2 - Leaf 3  | 10.1.2.4/31  | Eth3        | 10.1.2.5/31 | Eth2       |
 
-Конфиги с коммутаторов:
+Конфиги с коммутаторов после настройки ip согласно схеме:
 - [Spine1](configs/Spine1.cfg)
 - [Spine2](configs/Spine2.cfg)
 - [Leaf1](configs/Leaf1.cfg)
