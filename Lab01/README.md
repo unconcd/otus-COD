@@ -57,11 +57,11 @@
 | Spine 2 - Leaf 3  | 10.1.2.4/31  | Eth3        | 10.1.2.5/31 | Eth2       |
 
 Конфиги с коммутаторов:
-- [Spine1](configs/Spine1)
-- [Spine2](configs/Spine2)
-- [Leaf1](configs/Leaf1)
-- [Leaf2](configs/Leaf2)
-- [Leaf3](configs/Leaf3)
+- [Spine1](configs/Spine1.cfg)
+- [Spine2](configs/Spine2.cfg)
+- [Leaf1](configs/Leaf1.cfg)
+- [Leaf2](configs/Leaf2.cfg)
+- [Leaf3](configs/Leaf3.cfg)
 
 
 
