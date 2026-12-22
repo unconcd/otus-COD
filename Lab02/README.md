@@ -51,12 +51,13 @@ router ospf 1
 ![MY_topol](images/Link_Loss_100.jpg)
 
 До установки лоса  
+```text
 Spine1#sh ip ospf neighbor   
 Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface  
 10.0.2.2        1        default  1   FULL                   00:00:33    10.1.1.3        Ethernet2  
 10.0.2.3        1        default  1   FULL                   00:00:33    10.1.1.5        Ethernet3  
 10.0.2.1        1        default  1   FULL                   00:00:36    10.1.1.1        Ethernet1  
-
+```
 После установки и срабатывания BFD  
 Spine1#show ip ospf neighbor  
 Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface  
