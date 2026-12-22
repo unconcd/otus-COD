@@ -3,7 +3,7 @@
 Цель:
 настроить OSPF для Underlay сети.
 
-## План ip адресации для лабораторной (Взят из Lab01)
+## План ip адресации для лабораторной (Взят из [Lab01](../Lab01/README.md))
 ![MY_topol](images/my_topology_ip.jpg)
 
 **router-id (Lo0) Spine/Leaf для OSPF**
