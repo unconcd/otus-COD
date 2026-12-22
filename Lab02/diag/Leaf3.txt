@@ -1,0 +1,89 @@
+Leaf3#show ip ospf neighbor 
+Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface
+10.0.0.1        1        default  0   FULL                   00:00:30    10.1.1.4        Ethernet1
+10.0.0.2        1        default  0   FULL                   00:00:29    10.1.2.4        Ethernet2
+
+Leaf3#show ip route ospf
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, IA - OSPF inter area, E1 - OSPF external type 1,
+       E2 - OSPF external type 2, N1 - OSPF NSSA external type 1,
+       N2 - OSPF NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, O3 - OSPFv3, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ O        10.0.0.1/32 [110/20]
+           via 10.1.1.4, Ethernet1
+ O        10.0.0.2/32 [110/20]
+           via 10.1.2.4, Ethernet2
+ O        10.0.2.1/32 [110/30]
+           via 10.1.1.4, Ethernet1
+           via 10.1.2.4, Ethernet2
+ O        10.0.2.2/32 [110/30]
+           via 10.1.1.4, Ethernet1
+           via 10.1.2.4, Ethernet2
+ O        10.1.1.0/31 [110/20]
+           via 10.1.1.4, Ethernet1
+ O        10.1.1.2/31 [110/20]
+           via 10.1.1.4, Ethernet1
+ O        10.1.2.0/31 [110/20]
+           via 10.1.2.4, Ethernet2
+ O        10.1.2.2/31 [110/20]
+           via 10.1.2.4, Ethernet2
+
+Leaf3#ping 10.0.0.1
+PING 10.0.0.1 (10.0.0.1) 72(100) bytes of data.
+80 bytes from 10.0.0.1: icmp_seq=1 ttl=64 time=6.72 ms
+80 bytes from 10.0.0.1: icmp_seq=2 ttl=64 time=3.16 ms
+80 bytes from 10.0.0.1: icmp_seq=3 ttl=64 time=2.89 ms
+80 bytes from 10.0.0.1: icmp_seq=4 ttl=64 time=2.44 ms
+80 bytes from 10.0.0.1: icmp_seq=5 ttl=64 time=2.92 ms
+
+--- 10.0.0.1 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 31ms
+rtt min/avg/max/mdev = 2.442/3.627/6.719/1.563 ms, ipg/ewma 7.649/5.112 ms
+Leaf3#ping 10.0.0.2
+PING 10.0.0.2 (10.0.0.2) 72(100) bytes of data.
+80 bytes from 10.0.0.2: icmp_seq=1 ttl=64 time=6.52 ms
+80 bytes from 10.0.0.2: icmp_seq=2 ttl=64 time=3.43 ms
+80 bytes from 10.0.0.2: icmp_seq=3 ttl=64 time=3.33 ms
+80 bytes from 10.0.0.2: icmp_seq=4 ttl=64 time=2.51 ms
+80 bytes from 10.0.0.2: icmp_seq=5 ttl=64 time=2.22 ms
+
+--- 10.0.0.2 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 31ms
+rtt min/avg/max/mdev = 2.223/3.601/6.515/1.528 ms, ipg/ewma 7.839/4.977 ms
+Leaf3#ping 10.0.2.1
+PING 10.0.2.1 (10.0.2.1) 72(100) bytes of data.
+80 bytes from 10.0.2.1: icmp_seq=1 ttl=63 time=11.2 ms
+80 bytes from 10.0.2.1: icmp_seq=2 ttl=63 time=6.50 ms
+80 bytes from 10.0.2.1: icmp_seq=3 ttl=63 time=7.26 ms
+80 bytes from 10.0.2.1: icmp_seq=4 ttl=63 time=8.24 ms
+80 bytes from 10.0.2.1: icmp_seq=5 ttl=63 time=5.92 ms
+
+--- 10.0.2.1 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 58ms
+rtt min/avg/max/mdev = 5.915/7.819/11.181/1.851 ms, ipg/ewma 14.397/9.434 ms
+Leaf3#ping 10.0.2.2
+PING 10.0.2.2 (10.0.2.2) 72(100) bytes of data.
+80 bytes from 10.0.2.2: icmp_seq=1 ttl=63 time=10.1 ms
+80 bytes from 10.0.2.2: icmp_seq=2 ttl=63 time=7.37 ms
+80 bytes from 10.0.2.2: icmp_seq=3 ttl=63 time=6.70 ms
+80 bytes from 10.0.2.2: icmp_seq=4 ttl=63 time=6.59 ms
+80 bytes from 10.0.2.2: icmp_seq=5 ttl=63 time=6.63 ms
+
+--- 10.0.2.2 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 48ms
+rtt min/avg/max/mdev = 6.587/7.487/10.146/1.359 ms, ipg/ewma 12.032/8.755 ms
+Leaf3#
+
+Остальные пинги тоже работают, связность есть
+
