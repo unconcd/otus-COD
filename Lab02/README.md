@@ -39,4 +39,65 @@ area для данной лабораторной была взята 0 (0.0.0.0
 
 
 
+**Просто дополнительно в задании этого нет**
+**Настройка BFD**
+
+На всех нодах 
+
+router ospf 1
+   bfd default
+
+При выставлении в линке Spine1-Leaf1 Loss 100%
+![MY_topol](images/Link_Loss_100.jpg)
+
+До установки лоса  
+Spine1#sh ip ospf neighbor 
+Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface
+10.0.2.2        1        default  1   FULL                   00:00:33    10.1.1.3        Ethernet2
+10.0.2.3        1        default  1   FULL                   00:00:33    10.1.1.5        Ethernet3
+10.0.2.1        1        default  1   FULL                   00:00:36    10.1.1.1        Ethernet1
+
+После установки и срабатывания BFD  
+Spine1#show ip ospf neighbor
+Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface
+10.0.2.2        1        default  1   FULL                   00:00:31    10.1.1.3        Ethernet2
+10.0.2.3        1        default  1   FULL                   00:00:31    10.1.1.5        Ethernet3
+
+При этом связность осталась, пинги проходят, маршруты перестроены и связь с Leaf1 теперь идет через другие лифы  
+Было
+ O        10.0.0.2/32 [110/30]
+           via 10.1.1.1, Ethernet1
+           via 10.1.1.3, Ethernet2
+           via 10.1.1.5, Ethernet3
+ O        10.0.2.1/32 [110/20]
+           via 10.1.1.1, Ethernet1
+ O        10.0.2.2/32 [110/20]
+           via 10.1.1.3, Ethernet2
+ O        10.0.2.3/32 [110/20]
+           via 10.1.1.5, Ethernet3
+ O        10.1.2.0/31 [110/20]
+           via 10.1.1.1, Ethernet1
+ O        10.1.2.2/31 [110/20]
+           via 10.1.1.3, Ethernet2
+ O        10.1.2.4/31 [110/20]
+           via 10.1.1.5, Ethernet3  
+Стало  
+ O        10.0.0.2/32 [110/30]
+           via 10.1.1.3, Ethernet2
+           via 10.1.1.5, Ethernet3
+ O        10.0.2.1/32 [110/40]
+           via 10.1.1.3, Ethernet2
+           via 10.1.1.5, Ethernet3
+ O        10.0.2.2/32 [110/20]
+           via 10.1.1.3, Ethernet2
+ O        10.0.2.3/32 [110/20]
+           via 10.1.1.5, Ethernet3
+ O        10.1.2.0/31 [110/30]
+           via 10.1.1.3, Ethernet2
+           via 10.1.1.5, Ethernet3
+ O        10.1.2.2/31 [110/20]
+           via 10.1.1.3, Ethernet2
+ O        10.1.2.4/31 [110/20]
+           via 10.1.1.5, Ethernet3
+
 
