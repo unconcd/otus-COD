@@ -42,7 +42,7 @@ area для данной лабораторной была взята 0 (0.0.0.0
 **Просто дополнительно, в задании этого нет**  
 **Настройка BFD**
 
-На всех нодах 
+На всех нодах: 
 ```text
 router ospf 1  
    bfd default
@@ -50,7 +50,7 @@ router ospf 1
 При выставлении в линке Spine1-Leaf1 Loss 100%
 ![MY_topol](images/Link_Loss_100.jpg)
 
-До установки лоса  
+До установки лоса:  
 ```text
 Spine1#sh ip ospf neighbor   
 Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface  
@@ -58,7 +58,7 @@ Neighbor ID     Instance VRF      Pri State                  Dead Time   Address
 10.0.2.3        1        default  1   FULL                   00:00:33    10.1.1.5        Ethernet3  
 10.0.2.1        1        default  1   FULL                   00:00:36    10.1.1.1        Ethernet1  
 ```
-После установки и срабатывания BFD  
+После установки и срабатывания BFD:  
 ```text
 Spine1#show ip ospf neighbor  
 Neighbor ID     Instance VRF      Pri State                  Dead Time   Address         Interface  
@@ -66,7 +66,7 @@ Neighbor ID     Instance VRF      Pri State                  Dead Time   Address
 10.0.2.3        1        default  1   FULL                   00:00:31    10.1.1.5        Ethernet3  
 ```
 При этом связность осталась, пинги проходят, маршруты перестроены и связь с Leaf1 теперь идет через другие лифы и Spine2  
-Было
+Было:
 ```text
  O        10.0.0.2/32 [110/30]  
            via 10.1.1.1, Ethernet1  
@@ -85,7 +85,7 @@ Neighbor ID     Instance VRF      Pri State                  Dead Time   Address
  O        10.1.2.4/31 [110/20]  
            via 10.1.1.5, Ethernet3    
 ```
-Стало  
+Стало:  
 ```text
  O        10.0.0.2/32 [110/30]  
            via 10.1.1.3, Ethernet2  
