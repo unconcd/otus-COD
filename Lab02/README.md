@@ -30,11 +30,11 @@ area для данной лабораторной была взята 0 (0.0.0.0
 
 **После настройки проверка установления соседства, добавления маршрутов и связности:**
 
-- [Spine1](diag/Spine1.cfg)
-- [Spine2](diag/Spine2.cfg)
-- [Leaf1](diag/Leaf1.cfg)
-- [Leaf2](diag/Leaf2.cfg)
-- [Leaf3](diag/Leaf3.cfg)
+- [Spine1](diag/Spine1.txt)
+- [Spine2](diag/Spine2.txt)
+- [Leaf1](diag/Leaf1.txt)
+- [Leaf2](diag/Leaf2.txt)
+- [Leaf3](diag/Leaf3.txt)
 
 
 
